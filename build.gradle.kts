@@ -1,6 +1,6 @@
 allprojects {
     group = "io.github.kaykyvinicius"
-    version = "1.1.0-SNAPSHOT"
+    version = "1.1.0"
 }
 
 subprojects {
@@ -23,22 +23,5 @@ subprojects {
 
     tasks.withType<Test>().configureEach {
         useJUnitPlatform()
-    }
-
-    // Publish target for GitHub Packages (used by `./gradlew publish`).
-    // Credentials come from gradle.properties (gpr.user / gpr.key) or env vars.
-    plugins.withId("maven-publish") {
-        configure<PublishingExtension> {
-            repositories {
-                maven {
-                    name = "GitHubPackages"
-                    url = uri("https://maven.pkg.github.com/Kaykyvinicius/Glyphic")
-                    credentials {
-                        username = (findProperty("gpr.user") as String?) ?: System.getenv("GITHUB_ACTOR")
-                        password = (findProperty("gpr.key") as String?) ?: System.getenv("GITHUB_TOKEN")
-                    }
-                }
-            }
-        }
     }
 }

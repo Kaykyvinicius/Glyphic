@@ -1,19 +1,16 @@
 // Platform integration layer. Owns all coupling to Paper, Nexo and Triumph GUI.
 
+import com.vanniktech.maven.publish.SonatypeHost
+
 plugins {
     `java-library`
-    `maven-publish`
+    id("com.vanniktech.maven.publish") version "0.30.0"
 }
 
 repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://libraries.minecraft.net/")
     maven("https://repo.nexomc.com/releases")
-}
-
-java {
-    withSourcesJar()
-    withJavadocJar()
 }
 
 tasks.withType<Javadoc>().configureEach {
@@ -35,27 +32,31 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-            pom {
-                name.set("Glyphic Paper")
-                description.set("Paper implementation of the Glyphic menu library (Nexo + Triumph GUI).")
-                url.set("https://github.com/kaykyvinicius/Glyphic")
-                licenses {
-                    license {
-                        name.set("MIT License")
-                        url.set("https://opensource.org/licenses/MIT")
-                    }
-                }
-                developers {
-                    developer {
-                        id.set("kaykyvinicius")
-                        name.set("Kayky Vinicius")
-                    }
-                }
+mavenPublishing {
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
+    signAllPublications()
+    coordinates("io.github.kaykyvinicius", "glyphic-paper", project.version.toString())
+
+    pom {
+        name.set("Glyphic Paper")
+        description.set("Paper implementation of the Glyphic menu library (Nexo + Triumph GUI).")
+        url.set("https://github.com/Kaykyvinicius/Glyphic")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
             }
+        }
+        developers {
+            developer {
+                id.set("kaykyvinicius")
+                name.set("Kayky Vinicius")
+            }
+        }
+        scm {
+            url.set("https://github.com/Kaykyvinicius/Glyphic")
+            connection.set("scm:git:git://github.com/Kaykyvinicius/Glyphic.git")
+            developerConnection.set("scm:git:ssh://github.com/Kaykyvinicius/Glyphic.git")
         }
     }
 }

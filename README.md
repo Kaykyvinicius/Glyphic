@@ -92,15 +92,15 @@ Hud.builder()
 
 ## Features
 
-- ✔ Nexo integration, built on Triumph GUI
-- ✔ Glyph menus with file-based layouts (visual and logic separated)
-- ✔ Automatic glyph positioning (shift)
-- ✔ Dynamic menus (live item updates)
-- ✔ Colored name tags (chat, tab, above the head)
-- ✔ On-screen HUD / kill feed
-- ✔ Reusable components (`Buttons.close()`, `back()`, `next()`, `previous()`)
-- ✔ Type-safe, fluent API
-- ✔ Zero plugin installation — just a dependency
+- Nexo integration, built on Triumph GUI
+- Glyph menus with file-based layouts (visual and logic separated)
+- Automatic glyph positioning (shift)
+- Dynamic menus (live item updates)
+- Colored name tags (chat, tab, above the head)
+- On-screen HUD / kill feed
+- Reusable components (`Buttons.close()`, `back()`, `next()`, `previous()`)
+- Type-safe, fluent API
+- Zero plugin installation — just a dependency
 
 ## Requirements
 
