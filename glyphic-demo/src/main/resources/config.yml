@@ -1,0 +1,8 @@
+# Horizontal offsets (in pixels) applied automatically to each glyph.
+# `default` is used for any glyph id not listed here.
+shifts:
+  default: 0
+  menu_main: -8
+  menu_example: -8
+  menu_confirm: -8
+  menu_dynamic: -8

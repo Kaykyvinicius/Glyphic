@@ -1,0 +1,18 @@
+# Visual structure of a generic menu. The developer references the button names below;
+# moving a button or changing the background is a change here, not in code. The name of
+# the layout and its buttons is entirely up to the developer's design.
+rows: 6
+glyph: menu_example
+buttons:
+  one:
+    slot: 20
+    glyph: button_one
+  two:
+    slot: 22
+    glyph: button_two
+  three:
+    slot: 24
+    glyph: button_three
+  back:
+    slot: 49
+    glyph: back

@@ -1,0 +1,11 @@
+name: GlyphicExample
+version: 1.0.0
+main: gg.kaykyvinicius.glyphic.demo.GlyphicExamplePlugin
+api-version: '1.21'
+author: kaykyvinicius
+depend:
+  - Nexo
+commands:
+  menus:
+    description: Opens the example main menu
+    usage: /menus
