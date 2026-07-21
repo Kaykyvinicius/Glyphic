@@ -32,7 +32,7 @@ subprojects {
             repositories {
                 maven {
                     name = "GitHubPackages"
-                    url = uri("https://maven.pkg.github.com/kaykyvinicius/Glyphic")
+                    url = uri("https://maven.pkg.github.com/Kaykyvinicius/Glyphic")
                     credentials {
                         username = (findProperty("gpr.user") as String?) ?: System.getenv("GITHUB_ACTOR")
                         password = (findProperty("gpr.key") as String?) ?: System.getenv("GITHUB_TOKEN")
