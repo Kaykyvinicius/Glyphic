@@ -15,13 +15,14 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 /**
- * A transient on-screen message: an optional glyph icon plus text, anchored to the top of
- * the screen. Ideal for kill feeds and notifications.
+ * A transient on-screen message anchored to the top of the screen. Ideal for kill feeds
+ * and notifications.
  *
- * <p>Positioning is anchor + offset (Minecraft has no screen-coordinate API): {@code shift}
- * moves it horizontally and {@code down} pushes it lower by rendering empty spacer bars
- * above it. Exact placement depends on the client's GUI scale. The message auto-hides after
- * its duration, which is why a {@link Plugin} is needed.</p>
+ * <p>Use {@code icon} + {@code text} for a simple message, or {@code content} for a fully
+ * composed {@link Component} (e.g. a background glyph with text on top). Positioning is
+ * anchor + offset (Minecraft has no screen-coordinate API): {@code shift} moves it
+ * horizontally and {@code down} pushes it lower with empty spacer lines. Exact placement
+ * depends on the client's GUI scale. Auto-hides after its duration, hence the {@link Plugin}.</p>
  */
 public final class Hud {
 
@@ -29,13 +30,15 @@ public final class Hud {
             .tags(TagResolver.resolver(GlyphTag.INSTANCE.getRESOLVER(), ShiftTag.INSTANCE.getRESOLVER()))
             .build();
 
+    private final Component content;
     private final String icon;
     private final Component text;
     private final int shift;
     private final int down;
     private final Duration duration;
 
-    private Hud(String icon, Component text, int shift, int down, Duration duration) {
+    private Hud(Component content, String icon, Component text, int shift, int down, Duration duration) {
+        this.content = content;
         this.icon = icon;
         this.text = Objects.requireNonNull(text, "text");
         this.shift = shift;
@@ -58,9 +61,9 @@ public final class Hud {
             player.showBossBar(spacer);
             bars.add(spacer);
         }
-        BossBar content = bar(content());
-        player.showBossBar(content);
-        bars.add(content);
+        BossBar contentBar = bar(content());
+        player.showBossBar(contentBar);
+        bars.add(contentBar);
 
         long ticks = Math.max(1L, duration.toMillis() / 50L);
         Bukkit.getScheduler().runTaskLater(plugin, () -> bars.forEach(player::hideBossBar), ticks);
@@ -71,6 +74,9 @@ public final class Hud {
     }
 
     private Component content() {
+        if (content != null) {
+            return content;
+        }
         if (icon == null) {
             return text;
         }
@@ -81,6 +87,7 @@ public final class Hud {
 
     public static final class Builder {
 
+        private Component content;
         private String icon;
         private Component text = Component.empty();
         private int shift = 0;
@@ -88,6 +95,12 @@ public final class Hud {
         private Duration duration = Duration.ofSeconds(3);
 
         private Builder() {
+        }
+
+        /** Fully composed content; overrides {@link #icon}/{@link #text}/{@link #shift}. */
+        public Builder content(Component content) {
+            this.content = content;
+            return this;
         }
 
         public Builder icon(String glyphId) {
@@ -123,7 +136,7 @@ public final class Hud {
         }
 
         public Hud build() {
-            return new Hud(icon, text, shift, down, duration);
+            return new Hud(content, icon, text, shift, down, duration);
         }
 
         public void show(Plugin plugin, Player player) {
