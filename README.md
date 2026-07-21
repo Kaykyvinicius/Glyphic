@@ -1,8 +1,8 @@
 <h1 align="center">Glyphic</h1>
 
 <p align="center">
-  A modern framework for building <b>glyph-based interfaces</b> on Paper.<br>
-  You draw the image in Nexo — Glyphic turns it into a fully functional menu.
+  A modern framework for building <b>glyph-based interfaces</b> on Paper — menus, tags and HUDs.<br>
+  You draw the image in Nexo — Glyphic turns it into working UI.
 </p>
 
 <p align="center">
@@ -15,9 +15,9 @@
 
 ## What is Glyphic?
 
-Nexo lets you register a PNG as a glyph. Glyphic turns that glyph into a working menu:
-it handles the shift/alignment, the rendering, the clicks and the layout — so you only
-think about **which image you drew, which buttons it has, and what each button does**.
+Nexo lets you register a PNG as a glyph. Glyphic turns that glyph into working UI — a menu,
+a name tag, an on-screen HUD — handling the shift/alignment, rendering and clicks, so you
+only think about **the image you drew and the logic behind it**.
 
 No `MiniMessage`, no `<glyph:>`, no `<shift:>`, no `ItemStack`, no Triumph GUI. Just glyphs and logic.
 
@@ -29,13 +29,13 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.kaykyvinicius:glyphic-paper:1.0.0")
+    implementation("io.github.kaykyvinicius:glyphic-paper:1.1.0")
 }
 ```
 
 Glyphic is a **library** — shade it into your plugin (it is not a server plugin).
 
-## Example
+## Menus
 
 ```java
 GlyphMenu.builder()
@@ -44,7 +44,7 @@ GlyphMenu.builder()
     .open(player);
 ```
 
-## Layout example
+### Layouts
 
 Move a button? Change the layout file — not your code.
 
@@ -65,13 +65,39 @@ buttons:
   back: { slot: 49, glyph: back_button }
 ```
 
+## Tags
+
+A glyph as a name tag, tinting the name and showing it in chat, tab list and above the head.
+
+```java
+GlyphTag.of("admin").color("red").apply(player);
+
+// or just the component, to plug into your own nametag system:
+GlyphTag.of("admin").color("red").name(player.getName());
+```
+
+## HUD
+
+An icon + text anywhere on screen — kill feeds, notifications — that auto-hides.
+
+```java
+Hud.builder()
+    .icon("kill_icon")
+    .text(killer.getName() + " killed " + victim.getName())
+    .shift(470)   // horizontal offset
+    .down(4)      // vertical offset
+    .duration(Duration.ofSeconds(3))
+    .show(plugin, player);
+```
+
 ## Features
 
-- ✔ Nexo integration
-- ✔ Built on Triumph GUI
-- ✔ File-based layouts (visual and logic separated)
+- ✔ Nexo integration, built on Triumph GUI
+- ✔ Glyph menus with file-based layouts (visual and logic separated)
 - ✔ Automatic glyph positioning (shift)
 - ✔ Dynamic menus (live item updates)
+- ✔ Colored name tags (chat, tab, above the head)
+- ✔ On-screen HUD / kill feed
 - ✔ Reusable components (`Buttons.close()`, `back()`, `next()`, `previous()`)
 - ✔ Type-safe, fluent API
 - ✔ Zero plugin installation — just a dependency
