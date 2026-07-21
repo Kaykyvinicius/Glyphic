@@ -11,6 +11,8 @@ import gg.kaykyvinicius.glyphic.shift.MapShiftResolver;
 import gg.kaykyvinicius.glyphic.shift.ShiftResolver;
 import java.util.Objects;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.configuration.ConfigurationSection;
 
 /**
@@ -67,5 +69,20 @@ public final class Glyphic {
     /** Escape hatch: renders a glyph directly into a raw Adventure {@link Component}. */
     public static Component render(Glyph glyph) {
         return renderer().render(glyph);
+    }
+
+    private static final MiniMessage GLYPHS = MiniMessage.builder()
+            .tags(TagResolver.resolver(
+                    com.nexomc.nexo.glyphs.GlyphTag.INSTANCE.getRESOLVER(),
+                    com.nexomc.nexo.glyphs.ShiftTag.INSTANCE.getRESOLVER()))
+            .build();
+
+    /**
+     * Advanced escape hatch: renders a raw glyph/shift string such as
+     * {@code "<glyph:map><shift:-10><glyph:arrow_0>"} into a {@link Component}, composing
+     * several glyphs and shifts. Enables things the higher-level API doesn't cover (HUDs).
+     */
+    public static Component render(String glyphs) {
+        return GLYPHS.deserialize(glyphs);
     }
 }

@@ -22,7 +22,9 @@ dependencies {
 
 mavenPublishing {
     publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
-    signAllPublications()
+    if (!version.toString().endsWith("SNAPSHOT")) {
+        signAllPublications()
+    }
     coordinates("io.github.kaykyvinicius", "glyphic-api", project.version.toString())
 
     pom {

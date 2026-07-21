@@ -1,6 +1,6 @@
 allprojects {
     group = "io.github.kaykyvinicius"
-    version = "1.1.0"
+    version = "1.2.0-SNAPSHOT"
 }
 
 subprojects {
